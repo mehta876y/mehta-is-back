@@ -173,13 +173,34 @@
       </p>
 
       <a class="cta"
-         href="https://t.me/+i6VawSOaN2JhOGY9"
-         target="_blank"
-         rel="noopener noreferrer">
-        Join Telegram
-      </a>
-    </section>
+   href="https://telegram.me/+i6VawSOaN2JhOGY9"
+   onclick="openTelegram(event)">
+   Join Telegram
+</a>
+</section>
 
+<script>
+function openTelegram(e) {
+  e.preventDefault();
+
+  var inviteCode = "i6VawSOaN2JhOGY9";
+  var fallbackUrl = "https://telegram.me/+i6VawSOaN2JhOGY9";
+  var isAndroid = /Android/i.test(navigator.userAgent);
+
+  if (isAndroid) {
+    window.location.href = "intent://join?invite=" + inviteCode +
+      "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" +
+      encodeURIComponent(fallbackUrl) + ";end";
+  } else {
+    window.location.href = "tg://join?invite=" + inviteCode;
+    setTimeout(function() {
+      if (!document.hidden) {
+        window.location.href = fallbackUrl;
+      }
+    }, 900);
+  }
+}
+</script>
     <section class="points" aria-label="What you can explore">
       <article class="point">
         <h2>Understand market concepts</h2>
